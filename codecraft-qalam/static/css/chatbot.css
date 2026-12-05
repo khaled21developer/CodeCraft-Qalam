@@ -1,0 +1,34 @@
+/* خلفية صفحة المساعد */
+body {
+    background-color: #f4f2ff !important;
+}
+
+/* حقل الكتابة بعرض كامل */
+#humanInput {
+    width: 100%;
+    resize: none;
+}
+
+/* رسالة المساعد (يسار) */
+.botMessage {
+    align-self: flex-end;
+    background-color: #f4f2ff;
+    color: #2b2459;
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 85%;
+    white-space: pre-wrap;
+    text-align: right;
+}
+
+/* رسالة المستخدم (يمين) */
+.humanMessage {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #5b3fd9, #7c5cff);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 16px 16px 4px 16px;
+    max-width: 85%;
+    white-space: pre-wrap;
+    text-align: right;
+}

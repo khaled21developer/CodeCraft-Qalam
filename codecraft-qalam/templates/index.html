@@ -1,0 +1,424 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ site.SITE_NAME }} | اصنع محتواك بذكاء{% endblock %}
+
+{% block body %}
+
+<!-- القسم الرئيسي -->
+<section class="bg-white border-bottom">
+    <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-5 py-lg-4">
+
+            <div class="col-lg-6 order-2 order-lg-1">
+                <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border px-3 py-2 mb-4">
+                    <i class="bi bi-stars"></i>
+                    منتج من CodeCraft
+                </span>
+
+                <h1 class="display-4 fw-bold lh-base mb-4">
+                    أفكارك تستحق
+                    <span class="text-primary">أن تصبح إبداعًا.</span>
+                </h1>
+
+                <p class="lead text-secondary mb-4">
+                    اكتشف تجربة جديدة في كتابة المقالات وتلخيصها وتفريغ
+                    المحتوى باستخدام أدوات الذكاء الاصطناعي.
+                    أنجز مهامك بسهولة وركّز على ما تريد تقديمه للعالم.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('create_article') }}"
+                       class="btn btn-primary btn-lg rounded-3 px-4">
+                        ابدأ الكتابة
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+
+                    <a href="#services"
+                       class="btn btn-outline-primary btn-lg rounded-3 px-4">
+                        اكتشف خدماتنا
+                        <i class="bi bi-grid"></i>
+                    </a>
+                </div>
+
+                <div class="row g-3 mt-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2 text-secondary">
+                            <i class="bi bi-check-circle-fill text-primary fs-5"></i>
+                            <span>واجهة عربية سهلة</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2 text-secondary">
+                            <i class="bi bi-lightning-charge-fill text-primary fs-5"></i>
+                            <span>أدوات ذكية متعددة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="card border-0 shadow-sm rounded-5 overflow-hidden bg-light">
+                    <div class="card-body p-3 p-md-4">
+                        <img src="{{ url_for('static', filename='images/hero.svg') }}" class="img-fluid rounded-4" width="640" height="480" alt="محرر مقالات ذكي يكتب ويلخص ويفرغ الصوت">
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+                    <span class="badge rounded-pill text-bg-light border text-dark p-2">
+                        <i class="bi bi-pencil-square text-primary"></i>
+                        كتابة ذكية
+                    </span>
+                    <span class="badge rounded-pill text-bg-light border text-dark p-2">
+                        <i class="bi bi-file-earmark-text text-primary"></i>
+                        تلخيص سريع
+                    </span>
+                    <span class="badge rounded-pill text-bg-light border text-dark p-2">
+                        <i class="bi bi-mic text-primary"></i>
+                        تفريغ المحتوى
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- مميزات المنصة -->
+<section class="py-5 bg-light">
+    <div class="container py-3">
+
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+                لماذا {{ site.SITE_NAME }}؟
+            </span>
+
+            <h2 class="fw-bold display-6 mb-3">تقنية تخدم إبداعك</h2>
+
+            <p class="text-secondary lead mx-auto">
+                أدوات تساعدك على تنظيم أفكارك وتطوير محتواك من مكان واحد.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center">
+                    <div class="card-body p-4">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-4 d-inline-flex align-items-center justify-content-center p-3 mb-3">
+                            <i class="bi bi-cpu fs-2"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">تقنيات ذكية</h3>
+                        <p class="text-secondary mb-0">
+                            استفد من أدوات الذكاء الاصطناعي في مهامك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center">
+                    <div class="card-body p-4">
+                        <div class="bg-success bg-opacity-10 text-success rounded-4 d-inline-flex align-items-center justify-content-center p-3 mb-3">
+                            <i class="bi bi-clock-history fs-2"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">تنظيم الوقت</h3>
+                        <p class="text-secondary mb-0">
+                            سهّل مهام المحتوى وركّز على أفكارك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center">
+                    <div class="card-body p-4">
+                        <div class="bg-warning bg-opacity-10 text-warning rounded-4 d-inline-flex align-items-center justify-content-center p-3 mb-3">
+                            <i class="bi bi-lightbulb fs-2"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">إبداع متجدد</h3>
+                        <p class="text-secondary mb-0">
+                            طوّر أفكارك وابدأ من نقطة واضحة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center">
+                    <div class="card-body p-4">
+                        <div class="bg-info bg-opacity-10 text-info rounded-4 d-inline-flex align-items-center justify-content-center p-3 mb-3">
+                            <i class="bi bi-window-stack fs-2"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">أدوات متكاملة</h3>
+                        <p class="text-secondary mb-0">
+                            انتقل بين خدمات المحتوى بسهولة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- من نحن -->
+<section id="about" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="row align-items-center justify-content-center g-4">
+
+            <div class="col-lg-8 text-center">
+                <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+                    من نحن
+                </span>
+
+                <h2 class="display-6 fw-bold mb-4">
+                    فكرتك هي البداية، والإبداع هو الهدف
+                </h2>
+
+                <p class="lead text-secondary">
+                    {{ site.SITE_NAME }} منصة تهدف إلى تسهيل التعامل مع المحتوى
+                    من خلال أدوات الكتابة والتلخيص والتفريغ.
+                    نسعى إلى تقديم تجربة عربية بسيطة تجمع بين سهولة الاستخدام
+                    والاستفادة من التقنيات الحديثة.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- الخدمات -->
+<section id="services" class="py-5 bg-light">
+    <div class="container py-4">
+
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+                خدماتنا
+            </span>
+
+            <h2 class="display-6 fw-bold mb-3">أدواتك لصناعة محتوى أفضل</h2>
+
+            <p class="lead text-secondary">
+                اختر الخدمة المناسبة وابدأ مباشرة.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <a href="{{ url_for('create_article') }}"
+                   class="card h-100 border-0 shadow-sm rounded-4 text-decoration-none text-dark">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-4 p-3">
+                                <i class="bi bi-pencil-square fs-2"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="h4 fw-bold">كاتب المقالات</h3>
+                                <p class="text-secondary">
+                                    ابدأ من فكرتك واعمل على إنشاء مقال منظم
+                                    يناسب موضوعك واحتياجاتك.
+                                </p>
+                                <span class="text-primary fw-bold">
+                                    ابدأ الكتابة
+                                    <i class="bi bi-arrow-left"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <a href="{{ url_for('summarize_article') }}"
+                   class="card h-100 border-0 shadow-sm rounded-4 text-decoration-none text-dark">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-warning bg-opacity-10 text-warning rounded-4 p-3">
+                                <i class="bi bi-file-earmark-text fs-2"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="h4 fw-bold">تلخيص المقالات</h3>
+                                <p class="text-secondary">
+                                    ركّز على الأفكار الأساسية وسهّل مراجعة
+                                    النصوص والمقالات الطويلة.
+                                </p>
+                                <span class="text-primary fw-bold">
+                                    لخّص مقالك
+                                    <i class="bi bi-arrow-left"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <a href="{{ url_for('transcribe') }}"
+                   class="card h-100 border-0 shadow-sm rounded-4 text-decoration-none text-dark">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-success bg-opacity-10 text-success rounded-4 p-3">
+                                <i class="bi bi-soundwave fs-2"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="h4 fw-bold">تفريغ المحتوى</h3>
+                                <p class="text-secondary">
+                                    ارفع ملفاً صوتياً أو تسجيلاً، واحصل على نصه
+                                    مكتوباً مع كلمات مفتاحية وصورة مناسبة.
+                                </p>
+                                <span class="text-primary fw-bold">
+                                    انتقل إلى التفريغ
+                                    <i class="bi bi-arrow-left"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-info bg-opacity-10 text-info rounded-4 p-3">
+                                <i class="bi bi-stars fs-2"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="h4 fw-bold">أفكار لمحتواك</h3>
+                                <p class="text-secondary">
+                                    استكشف طرقًا جديدة لتطوير موضوعاتك
+                                    وتنظيم أفكارك قبل البدء بالكتابة.
+                                </p>
+                                <a href="{{ url_for('create_article') }}"
+                                   class="text-primary fw-bold text-decoration-none">
+                                    اكتشف المزيد
+                                    <i class="bi bi-arrow-left"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- الباقات -->
+<section id="pricing" class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">الباقات</span>
+            <h2 class="display-6 fw-bold mb-3">اختر الباقة المناسبة لك</h2>
+            <p class="lead text-secondary">للاشتراك تواصل معنا مباشرة، ونفعّل لك الباقة خلال يوم عمل.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% set plans = [
+                ('المجانية', '0', 'للتجربة', ['تجربة جميع الأدوات', 'كتابة وتلخيص المقالات', 'المساعد الذكي'], false),
+                ('المحترف', '9', 'لصنّاع المحتوى', ['استخدام مكثف لكل الأدوات', 'تفريغ صوتي وصور للمقالات', 'كلمات مفتاحية لتحسين الظهور', 'دعم عبر واتساب'], true),
+                ('الشركات', '29', 'للفرق والوكالات', ['كل مزايا المحترف', 'نسخة خاصة بهوية شركتك', 'تركيب على سيرفرك', 'أولوية في الدعم'], false),
+            ] %}
+            {% for name, price, sub, features, featured in plans %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 {{ 'plan-featured' if featured }}">
+                    <div class="card-body p-4 d-flex flex-column">
+                        {% if featured %}<span class="badge text-bg-primary align-self-start mb-2">الأكثر طلباً</span>{% endif %}
+                        <h3 class="h4 fw-bold mb-1">{{ name }}</h3>
+                        <p class="text-secondary">{{ sub }}</p>
+                        <div class="mb-3"><span class="display-5 fw-bold">${{ price }}</span><span class="text-secondary"> / شهرياً</span></div>
+                        <ul class="list-unstyled d-grid gap-2 mb-4">
+                            {% for f in features %}<li><i class="bi bi-check-circle-fill text-primary"></i> {{ f }}</li>{% endfor %}
+                        </ul>
+                        <a href="#contact" class="btn {{ 'btn-primary' if featured else 'btn-outline-primary' }} rounded-3 mt-auto fw-bold">اطلب الآن</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- دعوة للبدء -->
+<section class="py-5 bg-white">
+    <div class="container py-3">
+        <div class="bg-primary text-white rounded-5 p-4 p-lg-5 text-center shadow">
+            <i class="bi bi-stars display-4"></i>
+
+            <h2 class="display-6 fw-bold mt-3">
+                حان الوقت لتحويل أفكارك إلى محتوى
+            </h2>
+
+            <p class="lead mt-3 mb-4">
+                ابدأ رحلتك مع أدوات {{ site.SITE_NAME }} واجعل الكتابة
+                أكثر سهولة وتنظيمًا.
+            </p>
+
+            <a href="{{ url_for('create_article') }}"
+               class="btn btn-light btn-lg rounded-3 px-4 fw-bold text-primary">
+                ابدأ الآن
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- التواصل -->
+<section id="contact" class="py-5 bg-dark text-white">
+    <div class="container py-4">
+
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+                تواصل معنا
+            </span>
+
+            <h2 class="display-6 fw-bold">يسعدنا أن نسمع منك</h2>
+
+            <p class="text-white-50 lead">
+                للاستفسارات والاقتراحات، يمكنك التواصل عبر البيانات التالية.
+            </p>
+        </div>
+
+        <div class="row justify-content-center g-4">
+
+            <div class="col-md-5">
+                <div class="card bg-secondary bg-opacity-25 border-secondary rounded-4 h-100">
+                    <div class="card-body p-4 d-flex align-items-center gap-3">
+                        <div class="bg-primary rounded-3 p-3">
+                            <i class="bi bi-telephone fs-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 text-white-50">هاتف / واتساب</h3>
+                            <a href="https://wa.me/970{{ site.CONTACT_PHONE[1:] if site.CONTACT_PHONE.startswith('0') else site.CONTACT_PHONE }}" class="text-white text-decoration-none fw-bold" dir="ltr" target="_blank" rel="noopener">{{ site.CONTACT_PHONE }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card bg-secondary bg-opacity-25 border-secondary rounded-4 h-100">
+                    <div class="card-body p-4 d-flex align-items-center gap-3">
+                        <div class="bg-primary rounded-3 p-3">
+                            <i class="bi bi-envelope fs-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 text-white-50">البريد الإلكتروني</h3>
+                            <a href="mailto:{{ site.CONTACT_EMAIL }}"
+                               class="text-white text-decoration-none fw-bold"
+                               dir="ltr">
+                                {{ site.CONTACT_EMAIL }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+{% endblock %}

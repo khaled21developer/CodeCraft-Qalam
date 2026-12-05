@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}الخصوصية والشروط | {{ site.SITE_NAME }}{% endblock %}
+
+{% block body %}
+<section class="py-5 bg-white">
+    <div class="container py-3" style="max-width: 820px">
+        <h1 class="fw-bold mb-4">الخصوصية وشروط الاستخدام</h1>
+
+        <h2 class="h5 fw-bold mt-4">البيانات التي نعالجها</h2>
+        <p class="text-secondary">
+            النصوص والملفات الصوتية التي ترسلها تُعالج لحظياً لتقديم الخدمة فقط، ولا نخزنها على خوادمنا.
+            تُحذف الملفات الصوتية فور انتهاء التفريغ.
+        </p>
+
+        <h2 class="h5 fw-bold mt-4">مزودو الخدمة</h2>
+        <p class="text-secondary">
+            نستخدم خدمات ذكاء اصطناعي خارجية (مثل OpenAI و Stability AI) لمعالجة الطلبات،
+            وتخضع المعالجة لديهم لسياسات الخصوصية الخاصة بهم.
+        </p>
+
+        <h2 class="h5 fw-bold mt-4">مسؤولية المحتوى</h2>
+        <p class="text-secondary">
+            المحتوى الناتج يُولَّد آلياً وقد يحتوي أخطاء. راجع المعلومات وتحقق منها قبل النشر،
+            والمستخدم مسؤول عن طريقة استخدامه للمحتوى.
+        </p>
+
+        <h2 class="h5 fw-bold mt-4">الاستخدام العادل</h2>
+        <p class="text-secondary">
+            لحماية جودة الخدمة، يوجد حد لعدد الطلبات في الدقيقة لكل مستخدم.
+            يُمنع استخدام المنصة لإنتاج محتوى مخالف للقانون أو مسيء.
+        </p>
+
+        <h2 class="h5 fw-bold mt-4">التواصل</h2>
+        <p class="text-secondary">
+            لأي استفسار: <a href="mailto:{{ site.CONTACT_EMAIL }}">{{ site.CONTACT_EMAIL }}</a>
+            — <span dir="ltr">{{ site.CONTACT_PHONE }}</span>
+        </p>
+    </div>
+</section>
+{% endblock %}

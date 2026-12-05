@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CodeCraft Qalam">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b3fd9"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <!-- رمز الكود -->
+  <path d="M19 22 L10 32 L19 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <path d="M45 22 L54 32 L45 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <!-- ريشة القلم -->
+  <path d="M32 12 C40 20 41 31 32 46 C23 31 24 20 32 12 Z" fill="#fff"/>
+  <path d="M32 22 L32 40" stroke="#5b3fd9" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="24" r="2.6" fill="#5b3fd9"/>
+  <path d="M27 50 H37" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

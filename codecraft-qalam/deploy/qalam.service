@@ -1,0 +1,14 @@
+# ضع هذا الملف في /etc/systemd/system/qalam.service
+[Unit]
+Description=CodeCraft Qalam (Flask + Gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/codecraft-qalam
+ExecStart=/var/www/codecraft-qalam/venv/bin/gunicorn -c gunicorn.conf.py wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

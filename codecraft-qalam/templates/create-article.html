@@ -1,0 +1,306 @@
+
+{% extends 'base.html' %}
+
+{% block title %}إنشاء مقال | {{ site.SITE_NAME }}{% endblock %}
+
+{% block body %}
+
+<!-- مقدمة الصفحة -->
+<section class="bg-white border-bottom">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+                    <i class="bi bi-stars"></i>
+                    استوديو صناعة المحتوى
+                </span>
+
+                <h1 class="display-5 fw-bold mb-3">
+                    حوّل فكرتك إلى
+                    <span class="text-primary">مقال مميز</span>
+                </h1>
+
+                <p class="lead text-secondary mb-0">
+                    اكتب عنوان مقالك، ودع أدوات الذكاء الاصطناعي تساعدك
+                    في إعداد المحتوى والكلمات المفتاحية والصورة المناسبة.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-start">
+                <div class="d-inline-flex align-items-center gap-3 rounded-4 bg-primary bg-opacity-10 p-4">
+                    <i class="bi bi-pencil-square text-primary display-5"></i>
+                    <div>
+                        <div class="fw-bold">مساحة إبداعك</div>
+                        <div class="small text-secondary">من الفكرة إلى المحتوى</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- مساحة العمل -->
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- إعداد المقال -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+                                <i class="bi bi-journal-plus fs-3"></i>
+                            </div>
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">إعداد المقال</h2>
+                                <p class="text-secondary small mb-0">
+                                    ابدأ بتحديد عنوانك
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="articleTitle" class="form-label fw-bold">
+                                عنوان المقال
+                            </label>
+
+                            <input
+                                type="text"
+                                name="articleTitle"
+                                class="form-control form-control-lg rounded-3"
+                                id="articleTitle"
+                                placeholder="مثال: مستقبل الذكاء الاصطناعي"
+                            >
+
+                            <div class="form-text">
+                                اختر عنوانًا يعبّر عن الفكرة الأساسية.
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-lg w-100 rounded-3 fw-bold"
+                            onclick="writeArticle()">
+                            <i class="bi bi-magic"></i>
+                            اكتب المقال
+                        </button>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex align-items-start gap-2 text-secondary small">
+                            <i class="bi bi-lightbulb text-primary fs-5"></i>
+                            <span>
+                                ابدأ بعنوان واضح، ثم راجع النص الناتج
+                                وعدّله بما يناسب أسلوبك وهدفك.
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى المقال -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-success bg-opacity-10 text-success rounded-3 p-3">
+                                    <i class="bi bi-file-earmark-text fs-3"></i>
+                                </div>
+
+                                <div>
+                                    <h2 class="h5 fw-bold mb-1">محتوى المقال</h2>
+                                    <p class="text-secondary small mb-0">
+                                        راجع النص وطوّره حسب حاجتك
+                                    </p>
+                                </div>
+                            </div>
+
+                            <span class="badge text-bg-light border text-secondary">
+                                مساحة التحرير
+                            </span>
+                        </div>
+
+                        <label for="maqal" class="form-label fw-bold">
+                            المقال المقترح
+                        </label>
+
+                        <textarea
+                            class="form-control rounded-3 mb-3"
+                            name="maqal"
+                            id="maqal"
+                            rows="12"
+                            placeholder="سيظهر المقال الذي يتم إنشاؤه هنا..."></textarea>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary rounded-3 px-4"
+                                onclick="clipboard('maqal')">
+                                <i class="bi bi-clipboard"></i>
+                                نسخ المقال
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary rounded-3 px-4"
+                                onclick="extendArticle()"
+                                disabled
+                                id="continue-button">
+                                <i class="bi bi-arrow-repeat"></i>
+                                استمرار الكتابة
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- الكلمات المفتاحية -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4 p-lg-5">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-lg-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3">
+                                <i class="bi bi-tags fs-3"></i>
+                            </div>
+
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">الكلمات المفتاحية</h2>
+                                <p class="text-secondary small mb-0">
+                                    نظّم الكلمات المهمة لموضوعك
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary mb-0">
+                            استخدم الكلمات المفتاحية المناسبة للمقال
+                            لتوضيح موضوعه والمساعدة في تحسين ظهوره
+                            في محركات البحث عند استخدامها بشكل مناسب.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <label for="keywords" class="form-label fw-bold">
+                            الكلمات المفتاحية المقترحة
+                        </label>
+
+                        <textarea
+                            class="form-control rounded-3 mb-3"
+                            name="keywords"
+                            id="keywords"
+                            rows="4"
+                            placeholder="ستظهر الكلمات المفتاحية هنا..."></textarea>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary rounded-3 px-4"
+                            onclick="clipboard('keywords')">
+                            <i class="bi bi-clipboard"></i>
+                            نسخ الكلمات
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- إنشاء صورة المقال -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4 p-lg-5">
+
+                <div class="row align-items-start g-4">
+
+                    <div class="col-lg-5">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-info bg-opacity-10 text-info rounded-3 p-3">
+                                <i class="bi bi-image fs-3"></i>
+                            </div>
+
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">الصورة الإبداعية</h2>
+                                <p class="text-secondary small mb-0">
+                                    أضف لمسة بصرية لمقالك
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary">
+                            استخدم أداة إنشاء الصور المتوفرة في مشروعك
+                            لإنتاج صورة مناسبة للمحتوى.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-lg rounded-3 px-4"
+                            onclick="generateImage()"
+                            id="drawButton">
+                            <i class="bi bi-magic"></i>
+                            أنشئ الصورة
+                        </button>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="rounded-4 border bg-light p-3 text-center">
+
+                            <div class="d-flex align-items-center justify-content-center gap-2 text-secondary small mb-3">
+                                <i class="bi bi-eye"></i>
+                                معاينة الصورة
+                            </div>
+
+                            <img
+                                id="outputImage"
+                                class="img-fluid rounded-3 d-block mx-auto"
+                                alt="الصورة التي تم إنشاؤها للمقال">
+
+                            <div class="mt-3">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-primary rounded-3 px-4"
+                                    onclick="downloadImage()" disabled
+                                    id="downloadButton">
+                                    <i class="bi bi-download"></i>
+                                    تنزيل الصورة
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تذكير -->
+        <div class="alert alert-primary border-0 rounded-4 mt-4 mb-0 d-flex align-items-start gap-3"
+             role="note">
+            <i class="bi bi-info-circle-fill fs-4"></i>
+            <div>
+                <h3 class="h6 fw-bold">نصيحة من {{ site.SITE_NAME }}</h3>
+                <p class="mb-0">
+                    راجع المقال والكلمات المفتاحية والصورة قبل استخدام
+                    المحتوى أو نشره، وتأكد من دقة المعلومات وملاءمتها لهدفك.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/create.js') }}"></script>
+{% endblock %}

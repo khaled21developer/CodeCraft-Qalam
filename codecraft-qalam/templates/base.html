@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}{{ site.SITE_NAME }} | منصة الكتابة الذكية{% endblock %}</title>
+
+    <!-- وسوم SEO والمشاركة على مواقع التواصل -->
+    <meta name="description" content="{{ site.SITE_NAME }} من CodeCraft: اكتب المقالات، لخّصها، فرّغ الصوت إلى نص، واصنع صوراً وكلمات مفتاحية بالذكاء الاصطناعي، بواجهة عربية بالكامل.">
+    <meta name="theme-color" content="#5b3fd9">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ site.SITE_NAME }} | منصة الكتابة الذكية بالعربية">
+    <meta property="og:description" content="اكتب، لخّص، وفرّغ المحتوى بالذكاء الاصطناعي في مكان واحد.">
+    <meta property="og:image" content="{{ site.SITE_URL }}{{ url_for('static', filename='images/og-image.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <!-- الخطوط والمكتبات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+
+<body class="bg-light text-dark">
+
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm sticky-top">
+        <div class="container py-2">
+
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="40" height="40">
+                <span class="lh-1">
+                    <span class="text-brand">{{ site.SITE_NAME }}</span>
+                    <small class="d-block text-secondary fw-normal" style="font-size:.7rem">by CodeCraft</small>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="فتح القائمة">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+                    {% set ep = request.endpoint %}
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold {{ 'active' if ep == 'index' }}" href="{{ url_for('index') }}">
+                            <i class="bi bi-house-door"></i> الرئيسية
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold {{ 'active' if ep == 'create_article' }}" href="{{ url_for('create_article') }}">
+                            <i class="bi bi-pencil-square"></i> كاتب المقالات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold {{ 'active' if ep == 'summarize_article' }}" href="{{ url_for('summarize_article') }}">
+                            <i class="bi bi-file-text"></i> ملخص المقالات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold {{ 'active' if ep == 'transcribe' }}" href="{{ url_for('transcribe') }}">
+                            <i class="bi bi-mic"></i> تفريغ الصوت
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="{{ url_for('index') }}#pricing">
+                            <i class="bi bi-tag"></i> الباقات
+                        </a>
+                    </li>
+                </ul>
+
+                <a href="{{ url_for('create_article') }}" class="btn btn-primary rounded-pill px-4 fw-bold">
+                    ابدأ الآن <i class="bi bi-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوى الصفحة -->
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-black text-white-50 py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <small>© {{ site.SITE_NAME }} — منتج من <strong class="text-white">CodeCraft</strong>. جميع الحقوق محفوظة.</small>
+            <small class="d-flex gap-3">
+                <a class="link-light link-opacity-50 text-decoration-none" href="{{ url_for('privacy') }}">الخصوصية والشروط</a>
+                <a class="link-light link-opacity-50 text-decoration-none" href="{{ url_for('index') }}#contact">تواصل معنا</a>
+            </small>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق للرسائل -->
+    <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index:1080">
+        <div id="appToast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="appToastBody"></div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="إغلاق"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر المساعد الذكي -->
+    <button type="button" class="btn btn-primary rounded-circle shadow position-fixed bottom-0 end-0 m-4 p-2"
+            style="width:60px;height:60px;z-index:1040" onclick="toggleView()" aria-label="فتح المساعد الذكي">
+        <img src="{{ url_for('static', filename='images/botImage.svg') }}" alt="" class="img-fluid" style="width:38px;height:38px">
+    </button>
+
+    <iframe id="chatbotFrame" data-src="{{ url_for('chatbot') }}" title="المساعد الذكي"
+            class="position-fixed end-0 bg-white rounded-4 shadow border"
+            style="bottom:90px;margin:0 1rem;width:min(390px, calc(100vw - 32px));height:min(540px, calc(100vh - 120px));display:none;z-index:1039">
+    </iframe>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/chatbotUse.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

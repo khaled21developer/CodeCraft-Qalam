@@ -1,0 +1,90 @@
+/* ألوان هوية CodeCraft Qalam */
+:root {
+    --brand: #5b3fd9;
+    --brand-dark: #4529b8;
+    --brand-accent: #14b8a6;
+    --bs-primary: #5b3fd9;
+    --bs-primary-rgb: 91, 63, 217;
+    --bs-link-color: #5b3fd9;
+    --bs-link-color-rgb: 91, 63, 217;
+    --bs-link-hover-color: #4529b8;
+    --bs-body-font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+/* الخط العربي لكل الموقع */
+body {
+    font-family: var(--bs-body-font-family);
+}
+
+/* لون الهوية للنصوص */
+.text-brand,
+.text-primary {
+    color: var(--brand) !important;
+}
+
+/* أزرار الهوية */
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+    --bs-btn-disabled-bg: var(--brand);
+    --bs-btn-disabled-border-color: var(--brand);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+}
+
+.bg-primary {
+    background-color: var(--brand) !important;
+}
+
+.text-bg-primary {
+    background-color: var(--brand) !important;
+    color: #fff !important;
+}
+
+/* خلفية متدرجة للأقسام المميزة */
+.bg-brand-gradient {
+    background: linear-gradient(135deg, #5b3fd9 0%, #7c5cff 55%, #14b8a6 130%);
+}
+
+/* رابط القائمة النشط */
+.navbar .nav-link.active {
+    color: var(--brand) !important;
+}
+
+/* بطاقات الخدمات عند المرور */
+a.card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .75rem 1.5rem rgba(91, 63, 217, .12) !important;
+}
+
+/* بطاقة الباقة المميزة */
+.plan-featured {
+    border: 2px solid var(--brand) !important;
+}
+
+/* معاينة الصورة قبل التوليد */
+#outputImage:not([src]),
+#outputImage[src=""] {
+    display: none !important;
+}
+
+/* نقاط التحميل داخل الأزرار */
+.btn .spinner-border {
+    width: 1rem;
+    height: 1rem;
+}
